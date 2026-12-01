@@ -7,7 +7,7 @@ from readwrite import *
 OPSI = [3, 4, 5]
 
 
-NAMA_MODEL = "gemini-3.8-flash"
+NAMA_MODEL = "gemini-3.5-flash-lite"
 
 
 def ambil_film_ditonton():
@@ -87,8 +87,6 @@ def cocokkan_tmdb(daftar_rekomendasi):
 st.header("Rekomendasi AI")
 st.caption("Ceritakan film seperti apa yang kamu mau, nanti Gemini kasih rekomendasi.")
 
-if "ukuran" not in st.session_state:
-    st.session_state["ukuran"] = 4
 
 keinginan = st.text_area(
     "Film seperti apa yang ingin kamu tonton?",
@@ -115,15 +113,9 @@ if st.button("Minta rekomendasi", type="primary"):
 film_rekom = st.session_state.get("rekom_film", [])
 
 if len(film_rekom) > 0:
-    ukuran = st.selectbox(
-        "Ukuran Grid",
-        options=OPSI,
-        index=OPSI.index(st.session_state["ukuran"]),
-        width=150,
-    )
-    st.session_state["ukuran"] = ukuran
+    ukuran_grid = pilih_ukuran('rekomendasi')
 
-    halaman(film_rekom, "rekomendasi", ukuran)
+    halaman(film_rekom, "rekomendasi", ukuran_grid)
 
     st.subheader("Kenapa film ini cocok?")
     for judul, isi_alasan in st.session_state["rekom_alasan"]:

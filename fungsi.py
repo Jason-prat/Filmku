@@ -5,7 +5,7 @@ import math
 from datetime import date
 from datetime import datetime
 from readwrite import *
-
+OPSI=[3,4,5]
 url='https://api.themoviedb.org/3'
 api=st.secrets['TMDB_API_KEY']
 def buka(hal,id):
@@ -37,6 +37,7 @@ def cari_film(url,api,query,hal=4):
         film+=r.json()['results']
     return film
 
+# @st.cache_resource(ttl=3600)
 def kartu(f:dict,asal,offset):
     foto=f"https://image.tmdb.org/t/p/w342{f.get('poster_path')}" if f.get('poster_path') else 'assets/no_poster.png'
     tahun = (f.get("release_date") or f.get("first_air_date") or "")[:4]
@@ -99,7 +100,7 @@ def kartu(f:dict,asal,offset):
                     buka(asal,f['id'])
                     st.switch_page('pages/tambah.py')
 
-def grid(film,asal,n=5,offset=0): #buat jumlah kolom
+def grid(film,asal,n=4,offset=0): #buat jumlah kolom
     for i,item in enumerate(film):
         if i%n==0:
             kolom=st.columns(n)
@@ -109,7 +110,8 @@ def grid(film,asal,n=5,offset=0): #buat jumlah kolom
 def ganti_hal(kunci,ganti): #buat menambah kunci halaman
     st.session_state[kunci]+=ganti
 
-def halaman(film,asal,hal=5):
+# @st.cache_data(ttl=3600)
+def halaman(film,asal,hal=4):
     kunci=f'hal_{asal}'
     total=max(1, math.ceil(len(film)/hal))
     st.session_state.setdefault(kunci,1)
@@ -230,3 +232,13 @@ def popup_hapus(film):
     if kol[1].button('Hapus',use_container_width=True):
         hapus_film(film)
         st.switch_page(f'pages/{st.session_state['asal'].split('_')[0]}.py')
+
+def ukuran(kunci):
+    st.session_state['ukuran']=st.session_state[kunci]
+
+def pilih_ukuran(hal):
+    kunci = f'kunci_{hal}'
+    if kunci not in st.session_state:
+        st.session_state[kunci]= st.session_state.get('ukuran',4)
+    st.selectbox('Ukuran Grid',options=OPSI,key=kunci,on_change=ukuran,args=(kunci,),width=150,)
+    return st.session_state[kunci]
