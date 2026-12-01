@@ -176,13 +176,16 @@ with kiri:
                 nama = nama + " " + b[2:4]
             label_bulan.append(nama)
             daftar_jumlah.append(per_bulan.get(b, 0))
-
+        def add_labels(x, y):
+            for i in range(len(x)):
+                plt.text(i, y[i], y[i], ha='center')
         fig1, ax1 = plt.subplots(figsize=(6, 3.8))
+        add_labels(label_bulan,daftar_jumlah)
         ax1.bar(label_bulan, daftar_jumlah, width=0.8)
         ax1.spines["top"].set_visible(False)
         ax1.spines["right"].set_visible(False)
         ax1.spines["left"].set_visible(False)
-        ax1.set_yticks([])
+        ax1.set_yticks([2,4,6,8,10])
         ax1.tick_params(axis="x", length=0, labelsize=9)
         fig1.patch.set_alpha(0)
         ax1.patch.set_alpha(0)
