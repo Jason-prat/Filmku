@@ -8,9 +8,37 @@ from readwrite import *
 OPSI=[3,4,5]
 url='https://api.themoviedb.org/3'
 api=st.secrets['TMDB_API_KEY']
+
+def push_halaman(halaman,id_film=None):
+    st.session_state.setdefault('stack_halaman',[])
+    st.session_state['stack_halaman'].append({'halaman':halaman,'id':id_film})
+
+def pop_halaman():
+    stack=st.session_state.get('stack_halaman',[])
+    if len(stack)>0:
+        return stack.pop()
+    return None
+
+def lihat_atas():
+    stack=st.session_state.get('stack_halaman',[])
+    if len(stack)>0:
+        return stack[-1]
+    return None
+
+def kembali():
+    tujuan=pop_halaman()
+    if tujuan is None:
+        st.switch_page('pages/beranda.py')
+    else:
+        if tujuan['id'] is not None:
+            st.session_state['id']=tujuan['id']
+        st.switch_page(f"pages/{tujuan['halaman']}.py")
+
 def buka(hal,id):
     st.session_state['id']=id
     st.session_state['asal']=hal
+    push_halaman(hal.split('_')[0])
+    
 
 @st.cache_data(ttl=3600,show_spinner='Memuat trending...')
 def trending(url,api):
