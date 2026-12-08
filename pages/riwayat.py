@@ -4,6 +4,7 @@ from readwrite import *
 st.title('Riwayat Tontonan')
 db=ambildb()
 user=ambil_riwayat(db,st.session_state.user)
+# with st.spinner('Memuat Rwayat...'):
 data_film=ambil_data_film(user)
 kolom=st.columns([65,40],vertical_alignment='bottom',gap='xxsmall')
 with kolom[0]:
