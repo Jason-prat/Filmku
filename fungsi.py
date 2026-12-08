@@ -108,8 +108,8 @@ def kartu(f:dict,asal,offset):
                     st.caption(f'Rating Pribadi: ⭐{f.get('rating_pribadi')}')
                 else:
                     with st.container(horizontal_alignment='right'):
-                        st.caption(f'Rating Pribadi: ⭐0')
-                        f['rating_pribadi']=0
+                        st.caption('Belum Rating')
+
         else:
             st.caption(f'{tahun} {skor} ')
         col1,col2=st.columns(2)
