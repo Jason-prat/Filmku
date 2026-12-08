@@ -134,7 +134,7 @@ for film in sudah:
             per_genre[nama] = 1
 
     rating = pribadi.get("rating_pribadi")
-    if rating is not None:
+    if rating:
         jumlah_rating += rating
         banyak_rating += 1
 
