@@ -88,6 +88,13 @@ for film in semua_film:
         "Note Pribadi": pribadi.get("catatan", ""),
     })
 
+def aman(v):
+    return "'" + v if isinstance(v, str) and v[:1] in ("=", "+", "-", "@") else v
+for b in baris:
+    b["Judul"] = aman(b["Judul"])
+    b["Note Pribadi"]=aman(b["Note Pribadi"])
+
+
 df = pd.DataFrame(baris)
 buffer = io.BytesIO()
 df.to_excel(buffer, index=False)
