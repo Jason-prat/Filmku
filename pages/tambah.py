@@ -13,7 +13,7 @@ if film:
     # st.write(TEMPAT_NONTON)
     if film['prioritas']:
         PRIORITAS=[film['prioritas']]
-        PRIORITAS.extend([i for i in LIST_TEMPAT if i != film['prioritas']])
+        PRIORITAS.extend([i for i in LIST_PRIO if i != film['prioritas']])
     else:
         PRIORITAS=LIST_PRIO
     if st.session_state['status']!=film['status']:
@@ -36,7 +36,6 @@ if st.button(f'Kembali ke {nama_tujuan}'):
      kembali()  
 kiri,kanan=st.columns([3,11])
 with kiri:
-
 
         if data['poster']:
             st.image("https://image.tmdb.org/t/p/w500"+data['poster'])
