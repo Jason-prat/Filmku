@@ -21,6 +21,8 @@ if st.session_state.get('user'):
     pg= st.navigation([beranda,riwayat,cari,statistik,rekomendasi,profile,keluar,detail,tambah],position='top')
     if pg.title not in ['Cari Film','Detail','Tambah']:
         st.session_state.pop('query',None)
+    if pg.title not in ['Detail', 'Tambah']:
+         st.session_state['stack_halaman']=[]
 else:
     pg= st.navigation([login,register],position='hidden')
 
