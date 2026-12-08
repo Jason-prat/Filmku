@@ -5,11 +5,10 @@ import streamlit as st
 
 
 def login(db,username,password):
-    cek=db.table('users').select('*').eq('username',username).execute()
-    if cek.data[0]['password']==password:
-        return True
-    else:
+    cek=db.table('users').select('*').eq('username',username.strip()).execute()
+    if not cek.data:
         return False
+    return cek.data[0]['password']==password
     # return False
 def register(db,username,password):
     cek=db.table('users').select('id').eq('username',username).execute()
