@@ -67,7 +67,7 @@ def cari_film(url,api,query,hal=4):
 
 # @st.cache_resource(ttl=3600)
 def kartu(f:dict,asal,offset):
-    foto=f"https://image.tmdb.org/t/p/w342{f.get('poster_path')}" if f.get('poster_path') else 'assets/no_poster.png'
+    foto=f"https://image.tmdb.org/t/p/w342{f['poster_path']}" if f.get('poster_path') else 'https://placehold.co/342x513?text=No+Poster'
     tahun = (f.get("release_date") or f.get("first_air_date") or "")[:4]
     skor=f'·⭐ {f.get('vote_average'):.1f}' if f.get('vote_average') else ""
     judul=f.get('title') or f.get('original_title')
@@ -77,7 +77,7 @@ def kartu(f:dict,asal,offset):
     with st.container(border=True,height='stretch',width='stretch'):
         if foto:
             with st.container(horizontal_alignment='center',vertical_alignment='top'):
-                st.image("https://image.tmdb.org/t/p/w342"+foto)
+                st.image(foto)
         if data and asal.split('_')[0] == 'riwayat':
             kol=st.columns(2)
             with kol[0]:
