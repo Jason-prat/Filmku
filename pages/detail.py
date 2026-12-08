@@ -4,8 +4,10 @@ import requests
 from datetime import datetime
 
 data=detail(st.session_state['id'])
-if st.button(f'Kembali ke {st.session_state['asal'].split('_')[0].capitalize()}'):
-    st.switch_page(f'pages/{st.session_state['asal'].split('_')[0]}.py')
+atas= lihat_atas()
+nama_tujuan=atas['halaman'].capitalize() if atas else 'Beranda' 
+if st.button(f'Kembali ke {nama_tujuan}'):
+    kembali() 
 a,b=st.columns([3,11])
 with a:
     if data['poster']:
@@ -15,9 +17,11 @@ with a:
         st.caption(f'Status di Filmku: **{stat}**')
         if st.button('Edit Status Film',use_container_width=True,type='primary'):
             st.session_state['status']=stat
+            push_halaman('detail',st.session_state['id'])
             st.switch_page('pages/tambah.py')
     else:
         if st.button('Tambah Film',use_container_width=True,type='primary'):
+            push_halaman('detail',st.session_state['id'])
             st.switch_page('pages/tambah.py')
 with b:
     if not data['tahun'] == '':
