@@ -16,7 +16,7 @@ if film:
         PRIORITAS.extend([i for i in LIST_PRIO if i != film['prioritas']])
     else:
         PRIORITAS=LIST_PRIO
-    if st.session_state['status']!=film['status']:
+    if st.session_state.get('status')!=film['status']:
          st.session_state['status']=film['status']
 else:
     TEMPAT_NONTON=['Netflix',"Disney+","Youtube","Bioskop","Lainnya"]
