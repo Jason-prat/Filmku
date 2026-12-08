@@ -30,8 +30,10 @@ simpan_status=st.session_state['status']
 # st.write(simpan_status)
 st.header("Tambah Ke Filmku")
 st.caption("Isi catatan untuk film yang kamu ingin tonton")
-if st.button(f'Kembali ke {st.session_state['asal'].split('_')[0].capitalize()}'):
-    st.switch_page(f'pages/{st.session_state['asal'].split('_')[0]}.py')    
+atas=lihat_atas()
+nama_tujuan=atas['halaman'].capitalize() if atas else 'Beranda'
+if st.button(f'Kembali ke {nama_tujuan}'):
+     kembali()  
 kiri,kanan=st.columns([3,11])
 with kiri:
 
@@ -95,7 +97,7 @@ with kanan:
                 with simpan:
                     with st.container(horizontal=True,horizontal_alignment='right'):
                         if st.button("Batal"):
-                                    st.switch_page(f'pages/{st.session_state['asal'].split('_')[0]}.py')    
+                                     kembali()    
                         if st.button("Simpan ke Filmku",type='primary'):
                                 indikator, pesan = tambah(
                                         sup,
@@ -131,7 +133,7 @@ with kanan:
                 with simpan:
                     with st.container(horizontal=True,horizontal_alignment='right'):
                         if st.button("Batal"):
-                            st.switch_page(f'pages/{st.session_state['asal'].split('_')[0]}.py')    
+                            kembali()    
                         if st.button("Simpan ke Filmku",type='primary'):
                                 indikator, pesan = tambah(
                                         sup,
@@ -166,7 +168,7 @@ with kanan:
                 with simpan:
                     with st.container(horizontal=True,horizontal_alignment='right'):
                         if st.button("Batal"):
-                            st.switch_page(f'pages/{st.session_state['asal'].split('_')[0]}.py')    
+                            kembali()    
                         if st.button("Simpan ke Filmku",type='primary'):
                                 indikator, pesan = tambah(
                                         sup,
