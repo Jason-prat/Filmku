@@ -2,6 +2,7 @@
 import json
 from supabase import create_client
 import streamlit as st
+from datetime import date
 
 
 def login(db,username,password):
@@ -32,7 +33,7 @@ def tambah(db,username,tmdb_id,status,tempat,tgl_tonton,catatan=None,rating_prib
         'tmdb_id':tmdb_id,
         'status':status,
         'tempat': tempat,
-        'tgl_tonton':tgl_tonton.isoformat(),
+        'tgl_tonton':(tgl_tonton or date.today()).isoformat(),
         'catatan':catatan or None,
         'rating_pribadi':rating_pribadi,
         'favorit': favorit,
