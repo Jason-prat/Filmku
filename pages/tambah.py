@@ -83,7 +83,7 @@ with kanan:
                 with t:
                     pntn = st.selectbox("Tempat Menonton",options=TEMPAT_NONTON)#
                 with ka:
-                    rate = st.slider('Rating pribadi 1-10' , 0,10,value=film['rating_pribadi'] if film else None)#
+                    rate = st.slider('Rating pribadi (1-10)' , 1,10,value=(film.get('rating_pribadi') or 5 )if film else 5)#
                 fav= st.checkbox("Tanda Favorit",value=film['favorit'] if film else None)#
                 komen = st.text_area("Catatan Pribadi",placeholder="Masukkan Komentar Anda Disini",value=film['catatan'] if film else None)#
 
