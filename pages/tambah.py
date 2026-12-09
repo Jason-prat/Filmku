@@ -109,7 +109,8 @@ with kanan:
                                         rating_pribadi=rate,
                                         favorit=fav)                                                                                                                     
                                 if indikator: 
-                                    st.success(pesan)
+                                    st.session_state['flash']=pesan
+                                    st.rerun()
                                     
                                 else: 
                                     st.error(pesan)
@@ -145,7 +146,8 @@ with kanan:
                                         durasi_terakhir=terakhir,
                                         target_selesai=target)                                                                                                                     
                                 if indikator: 
-                                    st.success(pesan) 
+                                    st.session_state['flash']=pesan
+                                    st.rerun() 
                                 else: 
                                         st.error(pesan)
                         
@@ -179,7 +181,8 @@ with kanan:
                                         catatan=komen,
                                         prioritas=prioritas)                                                                                                                 
                                 if indikator: 
-                                    st.success(pesan) 
+                                    st.session_state['flash']=pesan
+                                    st.rerun() 
                                 else: 
                                         st.error(pesan)
         button()
