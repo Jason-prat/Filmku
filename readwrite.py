@@ -46,9 +46,10 @@ def tambah(db,username,tmdb_id,status,tempat,tgl_tonton,catatan=None,rating_prib
             db.table('film').update(data).eq('username',username).eq('tmdb_id',tmdb_id).execute()
             ambil_riwayat.clear(db,username)
             return True, "Data Berhasil Diperbarui"
-        db.table('film').insert(data).execute()
-        ambil_riwayat.clear()
-        return True, "Data Berhasil Disimpan"
+        else:
+            db.table('film').insert(data).execute()
+            ambil_riwayat.clear()
+            return True, "Data Berhasil Disimpan"
     except Exception as kecuali:
         if '23505' in str(kecuali) or "duplicate" in str(kecuali).lower():
             return False, "Film ini sudah ada di Filmku"
