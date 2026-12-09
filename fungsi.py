@@ -189,6 +189,7 @@ def detail(id):
 
 def simpan_query():
     st.session_state['query']=st.session_state['input']
+    st.session_state['hal_cari_film']=1
 
 @st.cache_data(ttl=3600,show_spinner='Memuat Riwayat...')
 def ambil_data_film(film):
