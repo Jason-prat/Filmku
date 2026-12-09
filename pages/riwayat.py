@@ -6,20 +6,20 @@ db=ambildb()
 user=ambil_riwayat(db,st.session_state.user)
 # with st.spinner('Memuat Rwayat...'):
 data_film=ambil_data_film(user)
-kolom=st.columns([65,40],vertical_alignment='bottom',gap='xxsmall')
+kolom=st.columns([50,40],vertical_alignment='bottom',gap='xxsmall')
 with kolom[0]:
     q=st.text_input('Cari',placeholder='Cari judul, genre, tahun, atau rating')
 with kolom[1]:
     with st.container(horizontal=True,vertical_alignment='bottom'):
-        kol=st.columns(5,vertical_alignment='bottom')
+        kol=st.columns([3.3,3,3,2,2],vertical_alignment='bottom')
         with kol[0]:
-            urut=st.selectbox(label='Urutkan',options=['Judul','Rating','Tahun','Tanggal Ditonton'])
+            urut=st.selectbox(label='Urutkan',options=['Judul','Rating','Tahun','Tanggal Ditonton'],width='stretch')
         with kol[1]:
             desc=st.toggle('Descending',value=False)
         with kol[2]:
-            stats=st.selectbox(label='Status',options=['Semua Status','Sudah Ditonton','Sedang Ditonton','Ingin Ditonton'])
+            stats=st.selectbox(label='Status',options=['Semua Status','Sudah Ditonton','Sedang Ditonton','Ingin Ditonton'],width='stretch')
         with kol[3]:
-            favorit=st.checkbox('Favorit') 
+            favorit=st.checkbox('Favorit',width='stretch') 
         with kol[4]:
             ukuran_grid=pilih_ukuran('riwayat')
 if urut == 'Rating':
