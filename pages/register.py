@@ -17,9 +17,9 @@ if tekan:
     if username== "" or password=='' or konfirmasi=='':
         st.error("Semua Kolom Wajib Diisi")
     elif len(username)<2:
-        st.error("Username Minimal Terdiri dari 2 Kata")
+        st.error("Username Minimal Terdiri dari 2 Karakter")
     elif len(password)<8:
-        st.error("Kata Sandi Minimal Terdiri dari 8 Kata")
+        st.error("Kata Sandi Minimal Terdiri dari 8 Karakter")
     elif password != konfirmasi:
         st.error("Kata Sandi Tidak Sama Dengan Perulangan")
     else:

@@ -43,7 +43,7 @@ def buka(hal,id):
 @st.cache_data(ttl=3600,show_spinner='Memuat trending...')
 def trending(url,api):
     path='/trending/movie/week'
-    r=requests.get(url+path,params={'api_key':api,'language':'id-ID'})
+    r=requests.get(url+path,params={'api_key':api,'region':'ID'})
     trending=r.json()['results']
     return trending
 
